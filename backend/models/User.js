@@ -1,0 +1,32 @@
+const mongoose = require("mongoose");
+const validator = require("validator");
+const roles = require("../constants/roles");
+
+const UserSchema = mongoose.Schema({
+  login: {
+    type: String,
+    required: true,
+    unique: true,
+  },
+  email: {
+    type: String,
+    required: true,
+    unique: true,
+    validate: {
+      validator: validator.isEmail,
+      message: "Почта неверна",
+    },
+  },
+  password: {
+    type: String,
+    required: true,
+  },
+  role: {
+    type: Number,
+    default: roles.USER,
+  },
+});
+
+const User = mongoose.model("User", UserSchema);
+
+module.exports = User;
