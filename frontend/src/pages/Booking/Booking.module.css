@@ -1,0 +1,46 @@
+.page {
+  padding: 32px 40px;
+  max-width: 1140px;
+  margin: 0 auto;
+}
+
+.title {
+  text-align: center;
+  font-size: 36px;
+  margin-bottom: 24px;
+}
+
+.content {
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.zonesColumn {
+  max-height: 684px;
+  overflow-y: auto;
+  padding-right: 8px;
+}
+
+.zoneList {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.right {
+  max-width: 480px;
+}
+
+.error {
+  color: #c41429;
+  text-align: center;
+  margin-top: 16px;
+}
+
+.bookButton {
+  display: block;
+  margin: 24px auto 0;
+  width: 320px;
+}

@@ -1,0 +1,39 @@
+.page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 100px - 100px);
+}
+
+.link {
+  display: block;
+  text-align: center;
+  padding: 12px 16px;
+  border: 3px solid #00267d;
+  color: #00267d;
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: 500;
+  background: transparent;
+  cursor: pointer;
+}
+
+.link:hover {
+  background-color: #00267d;
+  color: #ffffff;
+}
+
+.submitButton {
+  height: 50px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 12px 16px;
+}
+
+.error {
+  color: #c41429;
+  font-size: 18px;
+  margin-top: 2px;
+  height: 20px;
+  text-align: left;
+}

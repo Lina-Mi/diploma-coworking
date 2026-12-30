@@ -1,0 +1,1 @@
+export const AdminAddZone = () => <div>AdminAddZone</div>;

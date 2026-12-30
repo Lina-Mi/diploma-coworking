@@ -1,0 +1,1 @@
+export const AdminBookings = () => <div>AdminBookings</div>;
