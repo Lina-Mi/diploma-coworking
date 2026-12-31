@@ -5,11 +5,12 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import { loginSchema } from '../../utils';
 import { login } from '../../api/authApi';
 import { store } from '../../store/store';
-import { Button, FormContainer, InputField } from '../../components';
+import { Loader, Button, FormContainer, InputField } from '../../components';
 import styles from './Login.module.css';
 
 export const Login = () => {
   const navigate = useNavigate();
+  const [isLoading, setIsLoading] = useState(false);
   const [serverError, setServerError] = useState('');
 
   const {
@@ -27,6 +28,7 @@ export const Login = () => {
 
   const sendFormData = async (formData) => {
     try {
+       setIsLoading(true);
       setServerError('');
       const data = await login({ email: formData.email, password: formData.password });
       store.dispatch({ type: 'SET_USER', payload: { ...data.user, token: data.token } });
@@ -35,8 +37,12 @@ export const Login = () => {
       navigate('/profile');
     } catch (error) {
       setServerError(error || 'Неверная почта или пароль');
-    }
-  };
+    } finally {
+    setIsLoading(false);
+  }
+};
+
+if (isLoading) return <Loader />;
 
   return (
     <div className={styles.page}>

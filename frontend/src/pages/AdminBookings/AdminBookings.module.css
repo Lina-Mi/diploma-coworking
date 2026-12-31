@@ -1,0 +1,112 @@
+.page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px 40px;
+}
+
+.title {
+  text-align: center;
+  font-size: 36px;
+  font-weight: 600;
+  color: #000000;
+  margin: 10px 0 24px;
+}
+
+.filtersButton {
+  display: block;
+  margin: 0 0 12px auto;
+  background: #00267d;
+  color: #ffffff;
+  border: none;
+  padding: 8px 20px;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.filtersPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 300px;
+  margin: 0 0 16px auto;
+}
+
+.filtersPanel input,
+.filtersPanel select {
+  padding: 10px;
+  font-size: 16px;
+  border: 2px solid #00267d;
+  background: #7cc1fa;
+  color: #000000;
+}
+
+.content {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px 20px 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.tableWrapper {
+  width: 100%;
+  max-width: 1000px;
+  display: flex;
+  justify-content: center;
+}
+
+.table {
+  width: 100%;
+  min-height: 320px;
+  border-collapse: separate;
+  border-spacing: 6px;
+  table-layout: fixed;
+  box-sizing: border-box;
+  background-color: #ffffff;
+}
+
+.table thead th {
+  background-color: #00267d;
+  color: #ffffff;
+  padding: 30px 15px;
+  font-size: 20px;
+  font-weight: 500;
+  border: 1px solid #ffffff;
+}
+
+.table tbody td {
+  background-color: #7cc1fa;
+  color: #000000;
+  padding: 30px 15px;
+  font-size: 20px;
+  text-align: center;
+}
+.actions {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.actions button {
+  width: 140px;
+  background: #00267d;
+  color: #ffffff;
+  border: none;
+  padding: 6px 10px;
+  cursor: pointer;
+  font-size: 20px;
+}
+
+.actions button:hover {
+  background: #011454;
+}
+
+.error {
+  color: #c41429;
+  text-align: center;
+  margin-top: 12px;
+}

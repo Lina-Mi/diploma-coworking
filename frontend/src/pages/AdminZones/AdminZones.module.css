@@ -1,0 +1,44 @@
+.page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px 40px 60px;
+}
+
+.title {
+  text-align: center;
+  font-size: 36px;
+  margin: 0 0 16px;
+}
+
+.addButton {
+  display: block;
+  margin: 0 0 24px auto;
+  background: #00267d;
+  color: #ffffff;
+  border: none;
+  padding: 6px 10px;
+  font-size: 20px;
+  cursor: pointer;
+  width: auto;
+  min-width: 140px;
+}
+
+.addButton:hover {
+  background: #011454;
+}
+
+.zoneList {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+.zoneList > * {
+  flex: 0 0 210px;
+}
+
+.error {
+  color: #c41429;
+  text-align: center;
+}

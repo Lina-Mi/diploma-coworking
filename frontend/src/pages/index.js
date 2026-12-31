@@ -1,4 +1,5 @@
-export * from "./AdminAddZone/AdminAddZone";
+export * from "./AdminZoneCreate/AdminZoneCreate";
+export * from "./AdminZoneEdit/AdminZoneEdit";
 export * from "./AdminBookings/AdminBookings";
 export * from "./AdminZones/AdminZones";
 export * from "./Booking/Booking";
