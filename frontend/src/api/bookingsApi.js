@@ -1,7 +1,7 @@
 export const getBookings = () => {
   const token = localStorage.getItem("token");
 
-  return fetch("http://localhost:5000/api/bookings", {
+  return fetch("/api/bookings", {
     method: "GET",
     headers: {
       Authorization: `Bearer ${token}`,
@@ -17,7 +17,7 @@ export const getBookings = () => {
 export const getMyBookings = () => {
   const token = localStorage.getItem("token");
 
-  return fetch("http://localhost:5000/api/bookings/my", {
+  return fetch("/api/bookings/my", {
     method: "GET",
     headers: {
       Authorization: `Bearer ${token}`,
@@ -33,7 +33,7 @@ export const getMyBookings = () => {
 export const addBooking = ({ zoneId, date, startTime, endTime }) => {
   const token = localStorage.getItem("token");
 
-  return fetch("http://localhost:5000/api/bookings", {
+  return fetch("/api/bookings", {
     method: "POST",
     headers: {
       "Content-Type": "application/json;charset=utf-8",
@@ -51,7 +51,7 @@ export const addBooking = ({ zoneId, date, startTime, endTime }) => {
 export const editBookingStatus = (id, status) => {
   const token = localStorage.getItem("token");
 
-  return fetch(`http://localhost:5000/api/bookings/${id}/status`, {
+  return fetch(`/api/bookings/${id}/status`, {
     method: "PATCH",
     headers: {
       "Content-Type": "application/json;charset=utf-8",
@@ -69,7 +69,7 @@ export const editBookingStatus = (id, status) => {
 export const deleteBooking = (id) => {
   const token = localStorage.getItem("token");
 
-  return fetch(`http://localhost:5000/api/bookings/${id}`, {
+  return fetch(`/api/bookings/${id}`, {
     method: "DELETE",
     headers: {
       Authorization: `Bearer ${token}`,

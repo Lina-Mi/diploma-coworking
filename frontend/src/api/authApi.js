@@ -1,5 +1,5 @@
 export const register = ({ login, email, password }) =>
-  fetch("http://localhost:5000/api/auth/register", {
+  fetch("/api/auth/register", {
     method: "POST",
     headers: {
       "Content-Type": "application/json;charset=utf-8",
@@ -15,7 +15,7 @@ export const register = ({ login, email, password }) =>
     .then((response) => response.json());
 
 export const login = ({ email, password }) =>
-  fetch("http://localhost:5000/api/auth/login", {
+  fetch("/api/auth/login", {
     method: "POST",
     headers: {
       "Content-Type": "application/json;charset=utf-8",

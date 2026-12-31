@@ -1,5 +1,5 @@
 export const getZones = () =>
-  fetch("http://localhost:5000/api/zones", {
+  fetch("/api/zones", {
     method: "GET",
   })
     .then((response) => {
@@ -9,7 +9,7 @@ export const getZones = () =>
     .then((response) => response.json());
 
 export const getZone = (id) =>
-  fetch(`http://localhost:5000/api/zones/${id}`, {
+  fetch(`/api/zones/${id}`, {
     method: "GET",
   })
     .then((response) => {
@@ -21,7 +21,7 @@ export const getZone = (id) =>
 export const addZone = (data) => {
   const token = localStorage.getItem("token");
 
-  return fetch("http://localhost:5000/api/zones", {
+  return fetch("/api/zones", {
     method: "POST",
     headers: {
       "Content-Type": "application/json;charset=utf-8",
@@ -41,7 +41,7 @@ export const addZone = (data) => {
 export const editZone = (id, data) => {
   const token = localStorage.getItem("token");
 
-  return fetch(`http://localhost:5000/api/zones/${id}`, {
+  return fetch(`/api/zones/${id}`, {
     method: "PATCH",
     headers: {
       "Content-Type": "application/json;charset=utf-8",
@@ -61,7 +61,7 @@ export const editZone = (id, data) => {
 export const deleteZone = (id) => {
   const token = localStorage.getItem("token");
 
-  return fetch(`http://localhost:5000/api/zones/${id}`, {
+  return fetch(`/api/zones/${id}`, {
     method: "DELETE",
     headers: {
       Authorization: `Bearer ${token}`,
