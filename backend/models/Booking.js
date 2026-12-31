@@ -6,9 +6,17 @@ const BookingSchema = mongoose.Schema({
     ref: "User",
     required: true,
   },
+  userLogin: {
+    type: String,
+    required: true,
+  },
   zoneId: {
     type: mongoose.Schema.Types.ObjectId,
     ref: "Zone",
+    required: true,
+  },
+  zoneName: {
+    type: String,
     required: true,
   },
   date: {

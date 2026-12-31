@@ -1,6 +1,7 @@
 /* eslint-disable no-undef */
 const Booking = require("../models/Booking");
 const Zone = require("../models/Zone");
+const User = require("../models/User");
 
 async function getBookings() {
   return Booking.find()
@@ -23,6 +24,13 @@ async function addBooking(userId, zoneId, date, startTime, endTime) {
     throw error;
   }
 
+  const user = await User.findById(userId);
+  if (!user) {
+    const error = new Error("Пользователь не найден");
+    error.status = 404;
+    throw error;
+  }
+
   const conflict = await Booking.findOne({
     zoneId,
     date,
@@ -37,7 +45,15 @@ async function addBooking(userId, zoneId, date, startTime, endTime) {
     throw error;
   }
 
-  return Booking.create({ userId, zoneId, date, startTime, endTime });
+  return Booking.create({
+    userId,
+    userLogin: user.login,
+    zoneId,
+    zoneName: zone.name,
+    date,
+    startTime,
+    endTime,
+  });
 }
 
 async function editBookingStatus(id, status) {

@@ -18,6 +18,7 @@ export const ProfileButton = () => {
   return (
     <button className={styles.profileButton} onClick={handleClick}>
       <img src={userIcon} alt="Профиль" className={styles.icon} />
+       {user.id && <span className={styles.name}>{user.login}</span>}
     </button>
   );
 };

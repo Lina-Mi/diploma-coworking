@@ -1,3 +1,4 @@
+export * from "./BookingCard/BookingCard";
 export * from "./Button/Button";
 export * from "./DayPicker/DayPicker";
 export * from "./Footer/Footer";
@@ -5,5 +6,6 @@ export * from "./FormContainer/FormContainer";
 export * from "./Header/Header";
 export * from "./Loader/Loader";
 export * from "./InputField/InputField";
+export * from "./Modal/Modal";
 export * from "./TimePicker/TimePicker";
 export * from "./ZoneCard/ZoneCard";

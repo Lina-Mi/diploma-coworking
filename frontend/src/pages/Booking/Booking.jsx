@@ -2,13 +2,13 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { getZones } from '../../api/zonesApi';
 import { addBooking } from '../../api/bookingsApi';
-import { Loader, Button, ZoneCard, DayPicker, TimePicker } from '../../components';
+import { Loader, Button, ZoneCard, DayPicker, TimePicker, Modal } from '../../components';
 import coworking from '../../assets/Коворкинг.jpg';
 import meeting1 from '../../assets/Переговорная №1.jpg';
 import meeting2 from '../../assets/Переговорная №2.jpg';
 import meeting3 from '../../assets/Переговорная №3.jpg';
 import meeting4 from '../../assets/Переговорная №4.jpg';
-import { store } from '../../store/store';
+import { useRedux } from '../../store/useRedux';
 import styles from './Booking.module.css';
 
 const TIMES = [
@@ -41,7 +41,7 @@ const getNextDays = () => {
 
 export const Booking = () => {
   const navigate = useNavigate();
-  const user = store.getState().user;
+  const user = useRedux();
 
   const [zones, setZones] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -50,6 +50,7 @@ export const Booking = () => {
   const [startTime, setStartTime] = useState('10:00');
   const [endTime, setEndTime] = useState('11:00');
   const [error, setError] = useState('');
+  const [modal, setModal] = useState(null);
 
   const days = getNextDays();
 
@@ -66,7 +67,19 @@ export const Booking = () => {
       return;
     }
     if (!selectedZone) {
-      setError('Выберите помещение');
+      setModal({ text: 'Выберите помещение', type: 'error' });
+      return;
+    }
+
+    const startMinutes = parseInt(startTime.split(':')[0], 10) * 60;
+    const endMinutes = parseInt(endTime.split(':')[0], 10) * 60;
+    const duration = (endMinutes - startMinutes) / 60;
+
+      if (selectedZone.type === 'meeting_room' && duration > selectedZone.maxDuration) {
+        setModal({
+        text: `Переговорную можно бронировать максимум на ${selectedZone.maxDuration} часа`,
+        type: 'error',
+      });
       return;
     }
 
@@ -78,11 +91,13 @@ export const Booking = () => {
         startTime,
         endTime,
       });
-      navigate('/profile');
+      setModal({ text: 'Бронь успешно создана', type: 'success' });
     } catch (err) {
-      setError(err || 'Ошибка при бронировании');
+      setModal({ text: err || 'Ошибка при бронировании', type: 'error' });
     }
   };
+
+  const closeModal = () => setModal(null);
 
   if (isLoading) return <Loader />;
 
@@ -128,6 +143,13 @@ export const Booking = () => {
       <Button className={styles.bookButton} type="button" onClick={handleBook}>
         Забронировать
       </Button>
+     {modal && (
+        <Modal
+          text={modal.text}
+          type={modal.type}
+          onClose={closeModal}
+        />
+      )}
     </div>
   );
 };
